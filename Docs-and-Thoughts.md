@@ -47,7 +47,7 @@ The code might crash a lot, if it does report to me, possibly due to WAV files h
 
 Finished this one recently, but it took so long thanks to building and standardizing the @UTF chunk parser to [Donmai's WannaCri](https://github.com/donmai-me/WannaCRI), my code is insanely bad, so I advise you not to look at it if possible.
 
-But CPK extraction and building is now supported for CpkMode 0, 1, 2, and 3 (2 and 3 not building yet, but will finish it quickly.)
+But CPK extraction and building is now supported for CpkMode 0, 1, 2, and 3.
 CPK's are made of "tables" and "Contents", in which each table has a @UTF chunk inside, there are up until now, 7 known tables:
 
 ```python
