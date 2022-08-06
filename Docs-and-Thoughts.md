@@ -44,7 +44,9 @@ Encoding 2 being for pre-calculated coefficients, Encoding 3 for standard encodi
 The code might crash a lot, if it does report to me, possibly due to WAV files having extra data in the header.
 
 ## CPK
+
 Finished this one recently, but it took so long thanks to building and standardizing the @UTF chunk parser to [Donmai's WannaCri](https://github.com/donmai-me/WannaCRI), my code is insanely bad, so I advise you not to look at it if possible.
+
 But CPK extraction and building is now supported for CpkMode 0, 1, 2, and 3 (2 and 3 not building yet, but will finish it quickly.)
 CPK's are made of "tables" and "Contents", in which each table has a @UTF chunk inside, there are up until now, 7 known tables:
 
@@ -69,9 +71,13 @@ struct CpkHeader{
 };
 ```
 Right after those tables, follows a @UTF chunk which has the needed informaton.
+
 CpkMode 0 is the rarest I could find, which "Nichijou - Uchujin" uses, and only uses an ITOC table, so files are sorted by size and name with no filenames to match.
+
 CpkMode of 1 has just a TOC, found this in one of "Tekken 7"'s CPKs.
+
 CpkMode of 2 has both a TOC and an ITOC, with an ETOC at the end as well.
+
 CpkMode of 3 includes a TOC, GTOC and an ETOC.
 I still haven't found a game which uses Hgtoc or an Htoc, perhaps modes 4 and 5 if they exist.
 
