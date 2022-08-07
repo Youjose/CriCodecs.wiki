@@ -70,7 +70,7 @@ struct CpkHeader{
     unsigned int unk0C;
 };
 ```
-Right after those tables, follows a @UTF chunk which has the needed informaton.
+Right after those tables, follows a @UTF chunk which has the needed information.
 
 CpkMode 0 is the rarest I could find, which "Nichijou - Uchujin" uses, and only uses an ITOC table, so files are sorted by size and name with no filenames to match.
 
