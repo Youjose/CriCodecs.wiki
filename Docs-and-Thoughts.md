@@ -86,7 +86,9 @@ This lib also support CIRLAYLA decompression taken from code made by tpu (and mo
 ## UTF
 This was pain to code, and is abysmally bad on my code, however it works.
 Given a UTF file or UTF chunk bytes, the PyCriCodecs.UTF class will parse it in two different ways.
-Onne way used internally by my CPK tools (needs to be scrapped) and the other is a standardized array of dictionaries used to build custom UTF table.
+
+One way used internally by my CPK tools (needs to be scrapped) and the other is a standardized array of dictionaries used to build custom UTF table.
+
 The standardization comes from [WannaCri's lib](https://github.com/donmai-me/WannaCRI) (Although my approach is largely different) which has a list of dictionaries, each dictionary will have key, and value of a tuple;
 ```python
 CpkHeader = [
