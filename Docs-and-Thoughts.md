@@ -69,7 +69,7 @@ The header is 16 bytes long, containing possibly 4 elements
 ```C++
 struct CpkHeader{
     unsigned int header;
-    unsigned int unk04;
+    unsigned int encflag;
     unsigned int packet_size;
     unsigned int unk0C;
 };
