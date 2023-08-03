@@ -6,28 +6,28 @@ I got tired from using multiple tools to get things managed, so I am trying to c
 
 # Codecs and Options
 ## ADX
-In fact this is not as ideal as I want it, it still only supports ADX 1 (Same as AHX?) but it can encode as well as decode using a C++ extension.
-It's now about 90% complete, the only things left are very minor, which are:
-- Adx Encryption and Decryption
-- Adx Encoding for version 2.
+In fact this is more or less ideal as I want it, it only supports ADX 1 (Same as AHX?) but it can encode as well as decode using a C++ extension.
+It's now mostly complete, the only things left are very minor, which are:
+- ADX Encryption and Decryption
 - AHX support.
+Which I might or might not do.
 Main use for this is to make ADX's to build USM files.
 
 Now for the codec it self:
 The header is fairly simple, at least for the bare level.
 ```C++
 struct AdxHeader{
-    unsigned short signature;
-    unsigned short dataoffset;
-    unsigned char encoding;
-    unsigned char blocksize;
-    unsigned char bitdepth;
-    unsigned char channelcount;
-    unsigned int samplerate;
-    unsigned int samplecount;
-    unsigned short highpassfrequency;
-    unsigned char adxversion;
-    unsigned char flags;
+    unsigned short Signature;         /* 0x8000 */
+    unsigned short DataOffset;        /* Good to standardize, but made variable here for generic purposes. */
+    unsigned char  EncodingMode;      /* Fixed = 2, Linear = 3, Exponential = 4 */
+    unsigned char  BlockSize;         /* 0x12 standardized in ADXPlay, but made variable in this encoder and will pad the PCM data if needed, change with care. */
+    unsigned char  BitDepth;          /* Fixed at 4 in ADXPlay, but made variable here as long as it fits into BlockSize, change with care. */
+    unsigned char  Channels;          /* Same as input PCM */
+    unsigned int   SampleRate;        /* Same as input PCM */
+    unsigned int   SampleCount;       /* Same as input PCM, calculated for per channel in ADX. */
+    unsigned short HighpassFrequency; /* Cutoff Frequency. Not sure what it does, saw some say it alleviates noise when compressing. */
+    unsigned char  AdxVersion;        /* 3, 4, or 5. 3 is an old version, 4 is most used, 5 does not support Looping it seems. */
+    unsigned char  Flag;              /* 8 or 9 for encryption, unsupported if so. AHX can also be encrypted. */
 };
 ```
 After that the Hist values or looping info comes right after depending on the ADX version.
@@ -37,14 +37,10 @@ But it still doesn't support arbitrary bitdepths, and now that I think about it,
 
 As for my lib, you can specify some other stuff when encoding.
 ```python
-def encode(self, Blocksize = 0x12, AdxVersion = 0x4, DataOffset = 0x011C, Encoding = 3, Highpass_Frequency = 0x1F4, force_not_looping = False) -> bytearray:
+def encode(data: bytes, BitDepth = 0x4, Blocksize = 0x12, Encoding = 3, AdxVersion = 0x4, Highpass_Frequency = 0x1F4, Filter = 0, force_not_looping = False) -> bytes
 ```
-As you can see, you can specify Blocksize, AdxVersion (ideally just change it to 0x3, 0x4 or 0x5 since they seem the same).
-or Dataoffset, in which I defaulted to 0x011C just because it's used for USM's.
-Encoding is now only supported for 3 (standard) and 4 (Exponential),
-
-It works for decoding ADX encoding of version 2, 3 and 4.
-Encoding 2 being for pre-calculated coefficients, Encoding 3 for standard encoding, and encoding 3 for exponential scale.
+As you can see, you can specify BitDepth, Blocksize, and AdxVersion within the limits.
+It works for all encoding version, but still no encryption/decryption support.
 The code might crash a lot, if it does report to me, possibly due to WAV files having extra data in the header.
 
 ## CPK
@@ -142,14 +138,13 @@ ACB and AWB, AWB are just containers, they can technically contain any type of f
 HCA, took me a lot to implement despite only copy pasting them from VGMStream and VGAudio and editing them slightly, was determined to understand the codec though, and I kind of get it, but still advanced for me.
 
 ## Extensive TODO List:
-- ADX encoding version 2, should be simple.
-- USM building.
+- Better USM building.
 - ACB correct extraction.
 - ACB/AWB building.
-- HCA Encryption.
 - ADX Encryption and Decryption.
 - AHX codec. (probably won't do it, it's MPEG Layer II with custom Frame size.)
 - SofDec 1 (Old USM's), should be easy?
+- Port everything into C/C++ except, so this lib can be both used as C/C++ and within python. 
 - and after all of that, a GUI, since the normal user can't be bothered with learning Python.
 
 ## Closing thoughts.
